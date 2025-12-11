@@ -24,34 +24,61 @@ translations = load_translation()
 api_key = os.getenv('API_KEY')
 lang = os.getenv('TOOL_LANGUAGE', 'en')
 
-@app.command()
-def weather(city: str):
-    spinner = yaspin()
-    spinner.start()
-    time.sleep(1)
-    spinner.stop()
+def fetch_weather_data(city: str, api_key: str, lang: str) -> dict:
+    """Fetch weather data from WeatherAPI.
+    
+    Args:
+        city: City name to get weather for
+        api_key: WeatherAPI key
+        lang: Language code for API response
+        
+    Returns:
+        Dictionary containing raw API response data
+        
+    Raises:
+        requests.RequestException: If the API request fails
+    """
+    url = f"http://api.weatherapi.com/v1/current.json?key={api_key}&q={city}&lang={lang}"
+    res = requests.get(url)
+    res.raise_for_status()
+    return res.json()
 
-    res = requests.get(f"http://api.weatherapi.com/v1/current.json?key={api_key}&q={city}&lang={lang}")
-    data = res.json()
-
-    weather_data = {
-        "name": data["location"]["name"],
-        "region": data["location"]["region"],
-        "country": data["location"]["country"],
-        "lat": data["location"]["lat"],
-        "lon": data["location"]["lon"],
-        "localtime": data["location"]["localtime"],
-        "temp": data["current"]["temp_c"],
-        "feels_like": data["current"]["feelslike_c"],
-        "condition": data["current"]["condition"]["text"],
-        "humidity": data["current"]["humidity"],
-        "pressure": data["current"]["pressure_mb"],
-        "wind_speed": data["current"]["wind_kph"],
-        "wind_dir": data["current"]["wind_dir"],
-        "precipitation": data["current"]["precip_mm"],
-        "uv_index": data["current"]["uv"]
+def format_weather_data(api_data: dict, fahrenheit: bool = False) -> dict:
+    """Format API response data into a structured weather data dictionary.
+    
+    Args:
+        api_data: Raw API response dictionary
+        fahrenheit: Whether to use Fahrenheit (True) or Celsius (False)
+        
+    Returns:
+        Dictionary with formatted weather data
+    """
+    return {
+        "name": api_data["location"]["name"],
+        "region": api_data["location"]["region"],
+        "country": api_data["location"]["country"],
+        "lat": api_data["location"]["lat"],
+        "lon": api_data["location"]["lon"],
+        "localtime": api_data["location"]["localtime"],
+        "temp": api_data["current"]["temp_f"] if fahrenheit else api_data["current"]["temp_c"],
+        "feels_like": api_data["current"]["feelslike_f"] if fahrenheit else api_data["current"]["feelslike_c"],
+        "unit": "F" if fahrenheit else "C",
+        "condition": api_data["current"]["condition"]["text"],
+        "humidity": api_data["current"]["humidity"],
+        "pressure": api_data["current"]["pressure_mb"],
+        "wind_speed": api_data["current"]["wind_kph"],
+        "wind_dir": api_data["current"]["wind_dir"],
+        "precipitation": api_data["current"]["precip_mm"],
+        "uv_index": api_data["current"]["uv"]
     }
 
+def display_weather(weather_data: dict, translations: dict):
+    """Display formatted weather information.
+    
+    Args:
+        weather_data: Formatted weather data dictionary
+        translations: Translation dictionary for display strings
+    """
     print("\n")
     print(translations["weather-info"]["location"].format(**weather_data))
     print(translations["weather-info"]["localtime"].format(**weather_data))
@@ -63,6 +90,17 @@ def weather(city: str):
     print(translations["weather-info"]["precipitation"].format(**weather_data))
     print(translations["weather-info"]["uv"].format(**weather_data))
     print("\n")
+
+@app.command()
+def weather(city: str, fahrenheit: bool = typer.Option(False, "--fahrenheit", "-f", help="Display temperature in Fahrenheit")):
+    spinner = yaspin()
+    spinner.start()
+    time.sleep(1)
+    spinner.stop()
+
+    data = fetch_weather_data(city, api_key, lang)
+    weather_data = format_weather_data(data, fahrenheit)
+    display_weather(weather_data, translations)
 
 if __name__ == "__main__":
     app()

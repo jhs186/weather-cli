@@ -15,7 +15,7 @@
     "weather-info": {
         "location": "📍Locație: {name}, {region}, {country} ({lat}, {lon})",
         "localtime": "🕒 Ora locală: {localtime}",
-        "temperature": "🌡️ Temperatura: {temp}°C (Temperatura resimțită: {feels_like}°C)",
+        "temperature": "🌡️ Temperatura: {temp}°{unit} (Temperatura resimțită: {feels_like}°{unit})",
         "condition": "⛅ Condiție: {condition}",
         "humidity": "💧 Umiditate: {humidity}%",
         "pressure": "⚖️ Presiune: {pressure} mb",

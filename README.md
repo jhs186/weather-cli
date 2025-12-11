@@ -60,5 +60,38 @@ weather Tokyo
 - Python 3.7+
 - [WeatherAPI Key](https://www.weatherapi.com/)
 
+## 🧪 Testing
+
+### Install Test Dependencies
+
+```bash
+pip install -e ".[test]"
+```
+
+### Run Tests
+
+Run all tests:
+```bash
+pytest
+```
+
+Run tests with coverage report:
+```bash
+pytest --cov=weather_cli --cov-report=html
+```
+
+Run specific test file:
+```bash
+pytest tests/test_main.py
+```
+
+Run specific test:
+```bash
+pytest tests/test_main.py::TestFormatWeatherData::test_format_weather_data_celsius
+```
+
+View coverage report:
+After running with coverage, open `htmlcov/index.html` in your browser.
+
 ## 📜 License
 This project is licensed under the MIT License.

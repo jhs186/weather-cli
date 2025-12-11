@@ -15,7 +15,7 @@
     "weather-info": {
         "location": "📍場所: {name}、{region}、{country} ({lat}, {lon})",
         "localtime": "🕒 現地時間: {localtime}",
-        "temperature": "🌡️ 気温: {temp}°C (体感温度: {feels_like}°C)",
+        "temperature": "🌡️ 気温: {temp}°{unit} (体感温度: {feels_like}°{unit})",
         "condition": "⛅ コンディション: {condition}",
         "humidity": "💧 湿度: {humidity}%",
         "pressure": "⚖️ 気圧: {pressure} mb",

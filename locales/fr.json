@@ -15,7 +15,7 @@
     "weather-info": {
         "location": "📍Emplacement: Localisation : {name}, {region}, {country} ({lat}, {lon})",
         "localtime": "🕒 Heure locale : {localtime}",
-        "temperature": "🌡️ Température : {temp}°C (Ressentie : {feels_like}°C)",
+        "temperature": "🌡️ Température : {temp}°{unit} (Ressentie : {feels_like}°{unit})",
         "condition": "⛅ Conditions : {condition}",
         "humidity": "💧 Humidité : {humidity}%",
         "pressure": "⚖️ Pression : {pressure} mb",
